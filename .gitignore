@@ -1,0 +1,11 @@
+# Gradle files
+.gradle/
+build/
+app/release/
+
+# DS_Store
+.DS_Store
+.vscode
+
+# other
+0000/

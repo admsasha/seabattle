@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=seabattle
+Comment=Sea Battle
+Comment[ru]=Морской бой
+GenericName=Sea Battle
+GenericName[ru]=Морской бой
+Icon=seabattle
+Exec=seabattle
+Terminal=false
+Categories=Game;Logic;
+Keywords=game;logic;
