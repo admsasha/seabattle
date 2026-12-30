@@ -93,6 +93,13 @@ SDL_FRect Engine::getTemplateWindowSize() {
     return SDL_FRect{0,0,template_width,template_height};
 }
 
+void Engine::setWindowIcon(const std::string &filename){
+    SDL_Surface *icon = IMG_Load((AssetManager::pathAssets()+"/"+filename).c_str());
+    if (icon) {
+        SDL_SetWindowIcon(window, icon);
+        SDL_DestroySurface(icon);
+    }
+}
 
 void Engine::changeScreen(const std::string& name, const ScreenParams &params) {
     if (screenFactory.find(name) == screenFactory.end()) {

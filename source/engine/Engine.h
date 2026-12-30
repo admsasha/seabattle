@@ -50,6 +50,8 @@ class Engine {
         SDL_FRect getTemplateWindowSize();
         float scale();
 
+        void setWindowIcon(const std::string &filename);
+
         template<typename T>
         void registerScreen(const std::string& name) {
             screenFactory[name] = std::make_shared<T>(*this);

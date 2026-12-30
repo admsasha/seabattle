@@ -15,6 +15,8 @@ int main(int argc, char* argv[]) {
         return -1;
     }
 
+    engine.setWindowIcon("images/icons/icon_anchor_1E63C4_76.png");
+
     engine.registerScreen<LoaderScreen>("loader");
 
     engine.changeScreen("loader");
