@@ -12,7 +12,7 @@ class LanguageManager {
         nlohmann::json translateData;
 
         // установить файл переводов
-        void setTranslationFile(std::string filename);
+        bool setTranslationFile(std::string filename);
 
     public:
         LanguageManager();

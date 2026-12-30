@@ -1,6 +1,7 @@
 #include "LanguageManager.h"
 
 #include <fstream>
+#include <algorithm>
 
 #include "SDL3/SDL_locale.h"
 
@@ -27,19 +28,32 @@ std::string LanguageManager::getLanguage(){
 }
 
 void LanguageManager::setLanguage(std::string lang){
+    std::transform(lang.begin(), lang.end(), lang.begin(), ::tolower);
+
     localeLang = lang;
 
     std::string asset_path = AssetManager::pathAssets();
-    if (std::filesystem::exists(asset_path+"/translates/"+localeLang+".json")){
-        setTranslationFile(asset_path+"/translates/"+localeLang+".json");
-    }else{
+    if (!setTranslationFile(asset_path+"translates/"+localeLang+".json")){
         localeLang = "en";
     }
 }
 
-void LanguageManager::setTranslationFile(std::string filename){
-    std::ifstream file(filename);
-    translateData = nlohmann::json::parse(file);
+bool LanguageManager::setTranslationFile(std::string filename){
+    size_t size;
+    char* data = (char*)SDL_LoadFile(filename.c_str(), &size);
+    if (!data) {
+        printf("error load file: %s\n", SDL_GetError());
+        return false;
+    }
+
+    try {
+        translateData = nlohmann::json::parse(data);
+    } catch (...) {
+        SDL_Log("[setTranslationFile] Error parsing json");
+        return false;
+    }
+
+    return true;
 }
 
 std::string LanguageManager::tr(std::string_view str){
